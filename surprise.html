@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Birthday Surprise 🎁</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="surprise.css">
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">🎀 HBD Arthiiii</a>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="wishes.html">💌 Wishes</a></li>
+    <li><a href="memories.html">📸 Memories</a></li>
+    <li><a href="surprise.html" class="active">🎁 Surprise</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- GIFT REVEAL -->
+  <section class="gift-section">
+    <div class="gift-title">Your Surprise Awaits!</div>
+    <div class="gift-subtitle">Something special is wrapped up just for you 🎀</div>
+    <div class="gift-box-wrapper">
+      <span class="gift-box" id="giftBox" onclick="openGift()" title="Click to open!">🎁</span>
+    </div>
+    <p class="tap-hint" id="tapHint">👆 Click the gift to open it!</p>
+
+    <div class="surprise-reveal" id="surpriseReveal">
+      <div style="font-size:3rem;margin-bottom:16px;">🎉✨🎊</div>
+      <h2 style="font-family:'Pacifico',cursive;font-size:1.6rem;color:var(--pink-deep);margin-bottom:12px;">You opened it! 🥳</h2>
+      <p style="color:var(--text-soft);font-size:1rem;font-weight:700;">Now scroll down for your interactive birthday surprises!</p>
+    </div>
+  </section>
+
+  <!-- CAKE BLOWING -->
+  <section class="cake-section">
+    <h2>Blow Out Your Candles 🎂</h2>
+    <p>Make a wish and blow them out one by one!</p>
+    <div class="cake-interactive">
+      <span class="cake-display" id="cakeEmoji">🎂</span>
+      <div class="candle-row" id="candleRow">
+        <span class="candle" onclick="blowCandle(0)">🕯️</span>
+        <span class="candle" onclick="blowCandle(1)">🕯️</span>
+        <span class="candle" onclick="blowCandle(2)">🕯️</span>
+        <span class="candle" onclick="blowCandle(3)">🕯️</span>
+        <span class="candle" onclick="blowCandle(4)">🕯️</span>
+      </div>
+      <button class="blow-btn" onclick="blowAll()">💨 Blow them all out!</button>
+      <div class="blow-msg" id="blowMsg"></div>
+    </div>
+  </section>
+
+  <!-- AFFIRMATION GENERATOR -->
+  <section class="affirm-section">
+    <h2>Birthday Affirmations 🌸</h2>
+    <p>Tap to receive a little love note from the universe</p>
+    <div class="affirm-card">
+      <div class="affirm-display">
+        <div class="affirm-text" id="affirmText">✨ Press the button for your first affirmation ✨</div>
+      </div>
+      <button class="affirm-btn" onclick="newAffirmation()">🌷 New Affirmation</button>
+    </div>
+  </section>
+
+  <!-- FINAL WISH CARD -->
+  <div class="final-wish">
+    <div class="final-card">
+      <div class="stars">⭐🌟✨💫⭐</div>
+      <h2>Here's to You!</h2>
+      <p>On your birthday, the only thing I want for you is this — to feel every ounce of love, magic, and joy that you pour into the world every single day. You deserve it all, bestie. Every bit. 💖</p>
+      <button class="replay-btn" onclick="fireConfetti()">🎊 Celebrate Again!</button>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <a href="memories.html" class="nav-btn">← Memories</a>
+    <a href="index.html" class="nav-btn primary">🏠 Back to Start</a>
+  </div>
+</main>
+
+<footer>Made with 💖 for the best friend in the whole universe</footer>
+
+<script>
+  // Floating hearts
+  const bg = document.getElementById('heartsBg');
+  const emojis = ['💗','💕','🌸','✨','💖','🌷','💝','⭐','🌺'];
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (8 + Math.random() * 12) + 's';
+    h.style.animationDelay = (-Math.random() * 15) + 's';
+    h.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+    bg.appendChild(h);
+  }
+
+  // Gift open
+  function openGift() {
+    const box = document.getElementById('giftBox');
+    const reveal = document.getElementById('surpriseReveal');
+    const hint = document.getElementById('tapHint');
+    box.textContent = '✨';
+    box.classList.add('opened');
+    box.style.animation = 'none';
+    hint.style.display = 'none';
+    reveal.classList.add('show');
+    fireConfetti();
+    setTimeout(() => { window.scrollBy({ top: 300, behavior: 'smooth' }); }, 800);
+  }
+
+  // Candles
+  let blown = new Set();
+  function blowCandle(i) {
+    if (blown.has(i)) return;
+    blown.add(i);
+    const candles = document.querySelectorAll('.candle');
+    candles[i].classList.add('blown');
+    candles[i].textContent = '🪨';
+    checkAllBlown(candles);
+  }
+  function blowAll() {
+    const candles = document.querySelectorAll('.candle');
+    candles.forEach((c, i) => {
+      setTimeout(() => {
+        blown.add(i);
+        c.classList.add('blown');
+        c.textContent = '🪨';
+      }, i * 150);
+    });
+    setTimeout(() => checkAllBlown(candles), candles.length * 150 + 100);
+  }
+  function checkAllBlown(candles) {
+    if (blown.size === candles.length) {
+      document.getElementById('blowMsg').textContent = '🎉 All candles out! Your wish is coming true! 💖';
+      document.getElementById('cakeEmoji').textContent = '🥂';
+      fireConfetti();
+    } else {
+      document.getElementById('blowMsg').textContent = `${blown.size} out of ${candles.length} candles blown! Keep going! 💨`;
+    }
+  }
+
+  // Affirmations
+  const affirmations = [
+    "You are radiant, remarkable, and so deeply loved. 💖",
+    "The world is genuinely better because you're in it. 🌸",
+    "Your kindness and light touch everyone around you. ✨",
+    "You deserve every beautiful thing coming your way. 🌷",
+    "You are enough — more than enough — always. 💕",
+    "Your laugh is one of the greatest sounds in existence. 😊",
+    "Every day you grow into someone even more incredible. 🦋",
+    "You bring magic to ordinary moments — don't forget that. 🌟",
+    "Life is better with you in it-Celebrate big today!. 💝",
+    "You are loved beyond words, today and every day. 🥹",
+    "Your strength and grace inspire everyone who knows you. 👑",
+    "Happy birthday to the person who makes everything better. 🎊"
+  ];
+  let lastIdx = -1;
+  function newAffirmation() {
+    let idx;
+    do { idx = Math.floor(Math.random() * affirmations.length); } while (idx === lastIdx);
+    lastIdx = idx;
+    const el = document.getElementById('affirmText');
+    el.style.opacity = '0';
+    el.style.transform = 'scale(0.85)';
+    setTimeout(() => {
+      el.textContent = affirmations[idx];
+      el.style.opacity = '1';
+      el.style.transform = 'scale(1)';
+      el.style.transition = 'all 0.4s ease';
+    }, 200);
+  }
+
+  // Confetti
+  function fireConfetti() {
+    const colors = ['#FF8FAB','#E8567A','#C9B8FF','#B5EAD7','#FFB347','#FFF3B0','#FF6B9D','#8B72D8'];
+    for (let i = 0; i < 80; i++) {
+      setTimeout(() => {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.top = '-10px';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.width = (6 + Math.random() * 10) + 'px';
+        p.style.height = (6 + Math.random() * 10) + 'px';
+        p.style.animationDuration = (2 + Math.random() * 2) + 's';
+        p.style.animationDelay = '0s';
+        if (Math.random() > 0.5) p.style.borderRadius = '50%';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 4000);
+      }, i * 30);
+    }
+  }
+
+  // Auto fire confetti on load
+  setTimeout(fireConfetti, 500);
+</script>
+</body>
+</html>

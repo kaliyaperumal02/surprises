@@ -1,0 +1,270 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #FF8FAB;
+    --pink-light: #FFD6E0;
+    --pink-pale: #FFF0F5;
+    --pink-deep: #E8567A;
+    --lilac: #C9B8FF;
+    --lilac-light: #EDE8FF;
+    --peach: #FFB347;
+    --peach-light: #FFE5B4;
+    --mint: #B5EAD7;
+    --white: #FFFFFF;
+    --text: #5C3D5E;
+    --text-soft: #A07AB0;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--pink-pale);
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='24'%3E🌸%3C/text%3E%3C/svg%3E"), auto;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--pink-light);
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Pacifico', cursive;
+    color: var(--pink-deep);
+    font-size: 1.3rem;
+  }
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-soft);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 7px 16px;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    transition: all 0.25s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--pink-light);
+    color: var(--pink-deep);
+    border-color: var(--pink);
+  }
+
+  /* FLOATING HEARTS BG */
+  .hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .heart {
+    position: absolute;
+    font-size: 1.4rem;
+    opacity: 0.18;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.18; }
+    90% { opacity: 0.18; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 24px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cake-emoji {
+    font-size: 5rem;
+    display: block;
+    animation: bounce 2s ease-in-out infinite;
+    margin-bottom: 16px;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-18px) scale(1.08); }
+  }
+
+  .hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    color: var(--pink-deep);
+    line-height: 1.1;
+    text-shadow: 3px 4px 0 var(--pink-light), 6px 8px 0 rgba(255,143,171,0.2);
+    margin-bottom: 12px;
+    animation: fadeDown 0.8s ease both;
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero .subtitle {
+    font-size: 1.3rem;
+    color: var(--text-soft);
+    font-weight: 700;
+    margin-bottom: 32px;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+  .hero .subtitle span {
+    color: var(--pink-deep);
+  }
+
+  .pill-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s 0.4s ease both;
+  }
+  .pill {
+    background: white;
+    border: 2px solid var(--pink-light);
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    padding: 16px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 6px 24px rgba(232,86,122,0.35);
+    transition: all 0.25s;
+    animation: fadeDown 0.8s 0.6s ease both;
+    letter-spacing: 0.5px;
+  }
+  .cta-btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 32px rgba(232,86,122,0.45);
+  }
+
+  /* SPARKLE CARD */
+  .intro-card {
+    margin: 0 auto;
+    max-width: 520px;
+    background: white;
+    border-radius: 28px;
+    border: 2px solid var(--pink-light);
+    padding: 36px 40px;
+    text-align: center;
+    margin-top: 60px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 8px 40px rgba(255,143,171,0.15);
+    animation: fadeDown 0.8s 0.8s ease both;
+  }
+  .intro-card p {
+    font-size: 1.05rem;
+    color: var(--text);
+    line-height: 1.8;
+  }
+  .intro-card .deco {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  /* SPARKLES */
+  .sparkle {
+    position: absolute;
+    animation: sparkle 2.5s ease-in-out infinite;
+    font-size: 1.5rem;
+    pointer-events: none;
+  }
+  @keyframes sparkle {
+    0%,100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+  }
+
+  /* PAGE CARDS PREVIEW */
+  .pages-section {
+    padding: 60px 24px 80px;
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .section-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 2rem;
+    color: var(--pink-deep);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .page-card {
+    background: white;
+    border-radius: 24px;
+    border: 2px solid var(--pink-light);
+    padding: 28px 24px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(255,143,171,0.1);
+  }
+  .page-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px rgba(255,143,171,0.25);
+    border-color: var(--pink);
+  }
+  .page-card .icon { font-size: 2.5rem; margin-bottom: 12px; display: block; }
+  .page-card h3 {
+    font-family: 'Pacifico', cursive;
+    color: var(--pink-deep);
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .page-card p { font-size: 0.88rem; color: var(--text-soft); font-weight: 600; }
+
+  /* CONFETTI BURST */
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(60px) rotate(360deg); opacity: 0; }
+  }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+  }

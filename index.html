@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Best Friend! 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+<style>
+  
+</style>
+</head>
+<body>
+
+<!-- Floating hearts background -->
+<div class="hearts-bg" id="heartsBg"></div>
+
+<nav>
+  <div class="nav-logo">🎀 HBD Arthiiii</div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">🏠 Home</a></li>
+    <li><a href="wishes.html">💌 Wishes</a></li>
+    <li><a href="memories.html">📸 Memories</a></li>
+    <li><a href="surprise.html">🎁 Surprise</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="hero">
+    <span class="cake-emoji">🎂</span>
+    <h1>Happy Birthday,<br>Thangameyyyy!</h1>
+    <p class="subtitle">Today is all about <span>YOU</span> and how amazing you are ✨</p>
+
+    <div class="pill-row">
+      <div class="pill">🌸 Beautiful Soul</div>
+      <div class="pill">💖 Best Friend Forever</div>
+      <div class="pill">✨ Absolutely Amazing</div>
+    </div>
+
+    <a href="wishes.html" class="cta-btn">Read Your Birthday Wishes 💌</a>
+  </section>
+
+  <div class="intro-card">
+    <div class="deco">🌷💕🌷</div>
+    <p>Hey bestie! This little corner of the internet was made with so much love, just for you. Because you deserve the whole world, and on your birthday — at least this whole website! Scroll through, smile a lot, and know how loved you are. 🥹</p>
+  </div>
+
+  <section class="pages-section">
+    <h2 class="section-title">Explore Your Special Day 🎉</h2>
+    <div class="cards-grid">
+      <a href="wishes.html" class="page-card">
+        <span class="icon">💌</span>
+        <h3>Birthday Wishes</h3>
+        <p>Heartfelt words from someone who loves you so much</p>
+      </a>
+      <a href="memories.html" class="page-card">
+        <span class="icon">📸</span>
+        <h3>Sweet Memories</h3>
+        <p>Looking back at all the beautiful moments together</p>
+      </a>
+      <a href="surprise.html" class="page-card">
+        <span class="icon">🎁</span>
+        <h3>Your Surprise</h3>
+        <p>Click to unwrap something special just for you!</p>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>Made with 💖 for the best friend in the whole universe</footer>
+
+<script>
+  // Generate floating hearts
+  const bg = document.getElementById('heartsBg');
+  const emojis = ['💗','💕','🌸','✨','💖','🌷','💝','⭐','🌺'];
+  for (let i = 0; i < 25; i++) {
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (8 + Math.random() * 12) + 's';
+    h.style.animationDelay = (-Math.random() * 15) + 's';
+    h.style.fontSize = (0.9 + Math.random() * 1.4) + 'rem';
+    bg.appendChild(h);
+  }
+</script>
+</body>
+</html>

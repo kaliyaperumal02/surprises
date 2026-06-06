@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Wishes 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wishes.css">
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">🎀 HBD Arthiiii</a>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 Home</a></li>
+    <li><a href="wishes.html" class="active">💌 Wishes</a></li>
+    <li><a href="memories.html">📸 Memories</a></li>
+    <li><a href="surprise.html">🎁 Surprise</a></li>
+  </ul>
+</nav>
+
+<main>
+  <header class="page-header">
+    <span class="emoji">💌</span>
+    <h1>Birthday Wishes</h1>
+    <p>Words that come straight from the heart, just for you</p>
+  </header>
+
+  <section class="letter-section">
+    <div class="letter-card">
+      <div class="letter-opening">My dearest best friend,</div>
+      <p>
+        Happy Birthday! 🎉 Today the world is a little brighter, a little warmer, and a lot more wonderful — because it's the day you were born into it, and that is something truly worth celebrating.
+      </p>
+      <p>
+        You are one of the most incredible human beings I have ever had the privilege of knowing. You light up every room you walk into with your smile, your laugh, and your beautiful energy. You have this magical ability to make people feel seen, heard, and so deeply loved — and I hope today, you feel all of that back tenfold. 💖
+      </p>
+      <p>
+        On this birthday, I wish you every single thing your heart desires. I wish you big adventures, belly laughs that make your eyes water, cozy moments that feel like warm hugs, and all the love in the universe. You deserve nothing less than absolutely everything. ✨
+      </p>
+      <p>
+        Thank you for being my person. Thank you for every late-night call, every shared snack, every inside joke, and every moment we've lived together. Growing alongside you has been one of the greatest joys of my life.
+      </p>
+      <p>
+        Here's to YOU — to your joy, your glow, your dreams, and this brand new chapter. May this year be your most beautiful one yet. 🌸
+      </p>
+      <div class="letter-sign">With all my love & heart emojis,<br>Thangameyyyyy 💕</div>
+    </div>
+  </section>
+
+  <section class="wishes-grid-section">
+    <h2 class="section-title">Little Wishes for You 🌟</h2>
+    <div class="wishes-grid">
+      <div class="wish-card pink">
+        <span class="wish-emoji">🌸</span>
+        <h3>Joy & Happiness</h3>
+        <p>May every single day bring you reasons to smile — big smiles, tiny smiles, and the kind that makes your whole face glow.</p>
+      </div>
+      <div class="wish-card lilac">
+        <span class="wish-emoji">✨</span>
+        <h3>Adventures Ahead</h3>
+        <p>May this year be full of exciting new places, experiences, and stories that you'll tell for a lifetime.</p>
+      </div>
+      <div class="wish-card mint">
+        <span class="wish-emoji">💚</span>
+        <h3>Health & Peace</h3>
+        <p>May you be healthy, well-rested, and at peace with yourself — because you deserve inner sunshine every day.</p>
+      </div>
+      <div class="wish-card peach">
+        <span class="wish-emoji">🌟</span>
+        <h3>Dreams Come True</h3>
+        <p>May every dream you've quietly held close finally bloom into something even more beautiful than you imagined.</p>
+      </div>
+      <div class="wish-card lilac">
+        <span class="wish-emoji">🦋</span>
+        <h3>Growth & Magic</h3>
+        <p>May you grow into the most beautiful version of yourself — and know that you're already pretty incredible right now.</p>
+      </div>
+      <div class="wish-card pink">
+        <span class="wish-emoji">💝</span>
+        <h3>Endless Love</h3>
+        <p>May you always be surrounded by people who see your worth, celebrate you loudly, and love you deeply — always.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="quote-banner">
+    <div class="quote-inner">
+      <p>"A friend like you is rare to find, and I find myself extremely lucky to have you, You have always been a true and honest friend to me who brightened my days with smiles."</p>
+      <span class="quote-source">— From your best friend, always 💖</span>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <a href="index.html" class="nav-btn">← Home</a>
+    <a href="memories.html" class="nav-btn primary">See Our Memories 📸 →</a>
+  </div>
+</main>
+
+<footer>Made with 💖 for the best friend in the whole universe</footer>
+
+<script>
+  const bg = document.getElementById('heartsBg');
+  const emojis = ['💗','💕','🌸','✨','💖','🌷','💝','⭐','🌺'];
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (8 + Math.random() * 12) + 's';
+    h.style.animationDelay = (-Math.random() * 15) + 's';
+    h.style.fontSize = (0.9 + Math.random() * 1.2) + 'rem';
+    bg.appendChild(h);
+  }
+</script>
+</body>
+</html>
